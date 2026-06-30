@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+        .header {
+            background: #006aff;
+            color: white;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: rgba(0, 0, 0, 0.12) 0px 4px 12px;
+        }
+        .btn-custom {
+            border-radius: 6px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header d-flex justify-content-between align-items-center px-4">
+    <span>Welcome, <span th:text="${teacher.fullName}"></span></span>
+
+    <a href="/logout" class="btn btn-light btn-sm">
+        <i class="fa fa-right-from-bracket"></i> Logout
+    </a>
+</div>
+
+
+<div class="container mt-4">
+
+    <div class="card p-4">
+        <h4 class="fw-bold text-primary mb-3">Teacher Dashboard</h4>
+
+        <p><strong>Username:</strong> <span th:text="${teacher.username}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${teacher.email}"></span></p>
+        <p><strong>Department:</strong> <span th:text="${teacher.className}"></span></p>
+        <p><strong>Role:</strong> <span th:text="${teacher.role}"></span></p>
+
+        <hr>
+
+        <!-- ✅ Working Buttons -->
+        <div class="d-flex gap-3">
+
+            <a href="/teacher/attendance" class="btn btn-primary btn-custom">
+                <i class="fa-solid fa-calendar-check"></i> Mark Attendance
+            </a>
+
+            <a href="/teacher/assignments" class="btn btn-success btn-custom">
+                <i class="fa-solid fa-file-circle-plus"></i> Create Assignment
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

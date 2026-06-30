@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Assignment</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #eef2f7;
+        }
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            margin-top: 50px;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+        }
+        .header-text {
+            font-weight: bold;
+            color: #0051ff;
+        }
+        button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ✅ Back Button (Left side) -->
+    <a href="/teacher/dashboard" class="btn btn-secondary mt-3">
+        <i class="fa-solid fa-arrow-left"></i> Back
+    </a>
+
+    <div class="form-card">
+
+        <h3 class="text-center header-text">
+            <i class="fa-solid fa-file-circle-plus"></i> Create Assignment
+        </h3>
+        <hr>
+
+        <!-- ✅ Assignment Form -->
+        <form method="post" action="/teacher/assignments/create">
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Assignment Title</label>
+                <input type="text" class="form-control" name="title" placeholder="Enter assignment title" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea class="form-control" rows="4" name="description"
+                          placeholder="Write details/instructions here"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Class (Example: TYCO)</label>
+                <input type="text" class="form-control" name="className" placeholder="Assign to class" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Submit Assignment
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<!-- Bootstrap js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

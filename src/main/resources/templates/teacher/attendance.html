@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #eef2f7;
+        }
+        .attendance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+        }
+        .header-text {
+            font-weight: bold;
+            color: #0051ff;
+        }
+        th {
+            background: #0051ff !important;
+            color: white !important;
+        }
+        .btn-back {
+            background: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ✅ Back Button -->
+    <a href="/teacher/dashboard" class="btn btn-back mt-3">
+        <i class="fa-solid fa-arrow-left"></i> Back
+    </a>
+
+    <div class="attendance-card">
+
+        <h3 class="text-center header-text">
+            <i class="fa-solid fa-user-check"></i> Mark Attendance
+        </h3>
+        <hr>
+
+        <!-- ✅ Attendance Form -->
+        <form method="post" action="/teacher/attendance/mark">
+
+            <table class="table table-bordered table-hover mt-3">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="student, index : ${students}">
+                    <td th:text="${index.index + 1}"></td>
+                    <td th:text="${student.fullName}"></td>
+                    <td th:text="${student.className}"></td>
+
+                    <td>
+                        <select class="form-select" name="attendanceStatus">
+                            <option value="PRESENT">Present</option>
+                            <option value="ABSENT">Absent</option>
+                            <option value="LATE">Late</option>
+                        </select>
+                        <input type="hidden" th:value="${student.id}" name="studentId">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="text-end mt-3">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="fa-solid fa-check"></i> Submit Attendance
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
